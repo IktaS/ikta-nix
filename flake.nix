@@ -45,6 +45,10 @@
       url = "github:kamadorueda/alejandra";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    mcsr-nixos = {
+      url = "https://git.uku3lig.net/uku/mcsr-nixos/archive/main.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -69,6 +73,7 @@
           inherit username;
           inherit host;
           inherit profile; # keep using the let-bound profile for modules/scripts
+          inherit (inputs) mcsr-nixos;
         };
         modules = [
           ./modules/core/overlays.nix

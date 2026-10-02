@@ -3,6 +3,7 @@
     packages = with pkgs; [
       dejavu_fonts
       fira-code
+      google-fonts
       fira-code-symbols
       font-awesome
       hackgen-nf-font

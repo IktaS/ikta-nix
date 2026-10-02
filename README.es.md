@@ -9,6 +9,8 @@
 ZaneyOS es una forma sencilla de reproducir mi configuración en cualquier sistema NixOS.
 Incluye el fondo de pantalla, scripts, aplicaciones, archivos de configuración y más.
 
+Proyecto original: [ZaneyOS en GitLab](https://gitlab.com/Zaney/zaneyos)
+
 <img align="center" width="80%" src="img/ZaneyOS-Floating.png" />
 
 </div>

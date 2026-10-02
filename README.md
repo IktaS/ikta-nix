@@ -9,6 +9,8 @@
 ZaneyOS is a simple way of reproducing my configuration on any NixOS system.
 This includes the wallpaper, scripts, applications, config files, and more.
 
+Upstream project: [ZaneyOS on GitLab](https://gitlab.com/Zaney/zaneyos)
+
 ## Important Note on Noctalia
 
 > The first time you login, screen will be blank SUPER + SHIFT + C to exit.

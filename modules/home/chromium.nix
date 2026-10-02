@@ -19,6 +19,28 @@
       echo "AdNauseam installed."
     fi
 
+    # Chromium 148 talks to xdg-desktop-portal for its file dialogs over the
+    # session bus, so wait for the portal before starting.
+    i=0
+    while [ "$i" -lt 40 ]; do
+      if systemctl --user is-active --quiet xdg-desktop-portal.service; then
+        break
+      fi
+      i=$((i + 1))
+      sleep 0.5
+    done
+
+    # Launch inside a systemd user scope (via uwsm app). Apps spawned directly
+    # by the compositor unit at login -- before Hyprland's own exec scoping is
+    # ready -- stay inside uwsm's isolated compositor unit, where
+    # xdg-desktop-portal cannot inspect /proc/<pid> and silently denies all
+    # portal requests (file picker, screen share) for the whole session.
+    # app-graphical.slice scopes live in the shared mount namespace, so the
+    # portal can identify them. Fall back to a direct exec if uwsm is missing.
+    if command -v uwsm >/dev/null 2>&1 && uwsm app -a chromium -- ${chromiumBin} --remote-debugging-port=9222 --remote-allow-origins=* --disable-features=ExtensionManifestV2Unsupported --load-extension=${extDir}/adnauseam.chromium "''${@:-}"; then
+      exit 0
+    fi
+
     exec ${chromiumBin} --remote-debugging-port=9222 --remote-allow-origins=* --disable-features=ExtensionManifestV2Unsupported --load-extension=${extDir}/adnauseam.chromium "''${@:-}"
   '';
 

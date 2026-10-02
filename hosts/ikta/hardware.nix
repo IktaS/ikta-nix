@@ -21,7 +21,7 @@
     "sr_mod"
   ];
   boot.initrd.kernelModules = [];
-  boot.kernelModules = ["kvm-amd"];
+  boot.kernelModules = ["kvm-amd" "sg"];
   boot.extraModulePackages = [];
 
   # Disable internal Intel Bluetooth (8087:0aa7) so USB dongle takes over

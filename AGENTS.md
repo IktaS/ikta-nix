@@ -4,6 +4,8 @@
 
 This is a **NixOS flake-based system configuration** (ZaneyOS). It manages a NixOS desktop setup with Hyprland (Wayland compositor), Home Manager for user configuration, and various custom modules for theming, scripts, and hardware support.
 
+Upstream ZaneyOS is hosted on **GitLab**: https://gitlab.com/Zaney/zaneyos (there is no official GitHub mirror - do not look for it on GitHub). A local clone of upstream is kept at `~/zaneyos` for comparing upstream behavior.
+
 The project follows the standard ZaneyOS structure:
 - `flake.nix` - Main flake entry point with inputs and outputs
 - `hosts/` - Host-specific configurations (ikta, default, etc.)

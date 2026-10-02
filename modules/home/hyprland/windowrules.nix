@@ -43,6 +43,13 @@ _: {
       }
 
       windowrule {
+        name = Chromium-browser
+        match:class = ^([Cc]hromium(-browser|-beta|-dev|-unstable)?)$
+        workspace = 2 silent
+        tag = +browser
+      }
+
+      windowrule {
         name = Thorium-browser
         match:class = ^([Tt]horium-browser|[Cc]achy-browser)$
         tag = +browser

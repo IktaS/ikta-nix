@@ -23,19 +23,18 @@
   # You can configure multiple monitors.
   # Inside the quotes, create a new line for each monitor.
   extraMonitorSettings = "
-    monitor=DP-2,1920x1080@143.98,0x180,1.0
+    monitor=DP-1,1920x1080@143.98,0x180,1.0
     monitor=HDMI-A-1,1920x1080@74.97,1920x0,1.0,transform,3
     monitor=Virtual-1,1920x1080@60,auto,1
 
-    workspace=1,monitor:DP-2,default:true
-    workspace=3,monitor:DP-2,default:true
+    workspace=1,monitor:DP-1,default:true
+    workspace=3,monitor:DP-1,default:true
     workspace=2,monitor:HDMI-A-1,default:true
   ";
 
   # Extra commands run once at Hyprland startup
   additionalExecOnceSettings = [
     "[workspace 1 silent] qpwgraph"
-    "[workspace 2 silent] chromium"
   ];
 
   # Bar/Shell Settings

@@ -2,6 +2,7 @@
   config,
   pkgs,
   username,
+  host,
   profile,
   ...
 }: {
@@ -42,7 +43,7 @@
     (import ./hyprland-dock.nix {inherit pkgs;})
     (import ./restart.noctalia.nix {inherit pkgs;})
     (import ./zcli.nix {
-      inherit pkgs profile;
+      inherit pkgs host profile;
       backupFiles = [
         ".config/mimeapps.list.backup"
       ];

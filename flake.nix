@@ -60,36 +60,33 @@
     ...
   } @ inputs: let
     system = "x86_64-linux";
-    host = "ikta-laptop";
-    profile = "amd-nvidia-hybrid";
-    username = "ikta-laptop";
 
-    # Deduplicate nixosConfigurations while preserving the top-level 'profile'
-    mkNixosConfig = gpuProfile:
+    # One entry per machine: name -> { profile, username }.
+    # The key doubles as the nixosConfiguration name and the OS hostname.
+    devices = import ./hosts/devices.nix;
+
+    mkNixosConfig = host: {
+      profile,
+      username ? host,
+      ...
+    }:
       nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = {
           inherit inputs;
           inherit username;
           inherit host;
-          inherit profile; # keep using the let-bound profile for modules/scripts
+          inherit profile;
           inherit (inputs) mcsr-nixos;
         };
         modules = [
           ./modules/core/overlays.nix
-          ./profiles/${gpuProfile}
+          ./profiles/${profile}
           nix-flatpak.nixosModules.nix-flatpak
         ];
       };
   in {
-    nixosConfigurations = {
-      amd = mkNixosConfig "amd";
-      nvidia = mkNixosConfig "nvidia";
-      nvidia-laptop = mkNixosConfig "nvidia-laptop";
-      amd-nvidia-hybrid = mkNixosConfig "amd-nvidia-hybrid";
-      intel = mkNixosConfig "intel";
-      vm = mkNixosConfig "vm";
-    };
+    nixosConfigurations = builtins.mapAttrs mkNixosConfig devices;
 
     formatter.x86_64-linux = inputs.alejandra.packages.x86_64-linux.default;
   };

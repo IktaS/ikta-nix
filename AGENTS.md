@@ -20,10 +20,13 @@ The project follows the standard ZaneyOS structure:
 
 ```bash
 # Rebuild the NixOS system from the flake
-sudo nixos-rebuild switch --flake .#nvidia
+sudo nixos-rebuild switch --flake .#ikta
 
-# Available profiles: amd, nvidia, nvidia-laptop, amd-hybrid, intel, vm
-# Replace 'nvidia' with your desired profile
+# nixosConfigurations are per machine (see hosts/devices.nix):
+#   ikta         - desktop
+#   ikta-laptop  - laptop
+# Each entry's `profile` selects the GPU profile from profiles/
+# (amd, nvidia, nvidia-laptop, amd-nvidia-hybrid, intel, vm).
 
 # Short alias (available in shell after first build)
 fr
@@ -43,7 +46,7 @@ nix fmt
 
 ```bash
 # Check NixOS configuration without building
-nixos-rebuild dry-build --flake .#nvidia
+nixos-rebuild dry-build --flake .#ikta
 
 # Evaluate the flake to check for errors
 nix flake show
@@ -61,7 +64,7 @@ There are **no traditional unit tests** in this project. To validate:
 
 ```bash
 # Dry-run build to verify configuration correctness
-nixos-rebuild dry-build --flake .#<profile>
+nixos-rebuild dry-build --flake .#<hostname>
 
 # Evaluate specific host config
 nix eval .#nixosConfigurations.nvidia.config.system.build.toplevel
@@ -223,14 +226,21 @@ Edit `hosts/<hostname>/host-packages.nix`
 ```bash
 cp -r hosts/default hosts/<new-hostname>
 # Edit variables.nix and other host files
-# Update flake.nix if needed
+# Register it in hosts/devices.nix:
+#   <new-hostname> = { profile = "nvidia"; username = "<new-hostname>"; };
 ```
+
+The key in `hosts/devices.nix` is simultaneously the `nixosConfiguration`
+name, the OS hostname, and the `hosts/<name>/` directory.
 
 ### Switching GPU profile
 
-Edit `flake.nix`:
+Edit the machine's entry in `hosts/devices.nix`:
 ```nix
-profile = "nvidia";  # Change to amd, intel, etc.
+ikta = {
+  profile = "nvidia";  # Change to amd, intel, etc.
+  username = "ikta";
+};
 ```
 
 ---

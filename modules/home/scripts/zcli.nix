@@ -1,5 +1,6 @@
 {
   pkgs,
+  host,
   profile,
   backupFiles ? [".config/mimeapps.list.backup"],
   ...
@@ -102,7 +103,7 @@ in
     # verify_hostname()     - Validates current hostname against flake.nix host variable
     #                        Exits with error if mismatch or missing host directory
     # detect_gpu_profile()  - Parses lspci output to identify GPU hardware
-    #                        Returns: nvidia/nvidia-laptop/amd-hybrid/amd/intel/vm/empty
+    #                        Returns: nvidia/nvidia-laptop/amd-nvidia-hybrid/amd/intel/vm/empty
     # handle_backups()      - Removes files listed in BACKUP_FILES array from $HOME
     # parse_nh_args()      - Parses command-line arguments for nh operations
     # print_help()         - Outputs command usage and available operations
@@ -115,7 +116,7 @@ in
     # rebuild-boot        - NixOS rebuild for next boot using 'nh os boot'
     # trim                - SSD optimization via 'sudo fstrim -v /'
     # update              - Flake update + rebuild using 'nh os switch --update'
-    # update-host         - Modify flake.nix host/profile variables via sed
+    # update-host         - Set the GPU profile for a device in hosts/devices.nix
     # add-host            - Add new host configuration
     # del-host            - Delete host configuration
     # doom [sub]          - Doom Emacs management (install/status/remove/update)
@@ -124,64 +125,39 @@ in
     # PROJECT             - Base directory name (ddubsos/zaneyos)
     # PROFILE             - Hardware profile from Nix parameter
     # BACKUP_FILES        - Array of backup file paths to clean
-    # FLAKE_NIX_PATH      - Path to flake.nix for host/profile updates
+    # DEVICES_NIX_PATH    - Device registry (host -> profile/username)
     #
 
 
     # --- Configuration ---
     PROJECT="ikta-nix"   #ddubos or ikta-nix
+    NIXOS_HOST="${host}"
     PROFILE_DEFAULT="${profile}"
+    PROFILE="$PROFILE_DEFAULT"
     BACKUP_FILES_STR="${backupFilesString}"
     VERSION="1.0.2"
-    FLAKE_NIX_PATH="$HOME/$PROJECT/flake.nix"
+    DEVICES_NIX_PATH="$HOME/$PROJECT/hosts/devices.nix"
 
     read -r -a BACKUP_FILES <<< "$BACKUP_FILES_STR"
-
-    get_flake_profile() {
-      local flake_profile=""
-      if [ -f "$FLAKE_NIX_PATH" ]; then
-        flake_profile=$(${pkgs.gnugrep}/bin/grep -E '^[[:space:]]*profile[[:space:]]*=' "$FLAKE_NIX_PATH" | ${pkgs.gnused}/bin/sed 's/.*=[[:space:]]*"\([^"]*\)".*/\1/')
-      fi
-      echo "$flake_profile"
-    }
-
-    PROFILE="$(get_flake_profile)"
-    if [ -z "$PROFILE" ]; then
-      PROFILE="$PROFILE_DEFAULT"
-    fi
 
     # --- Helper Functions ---
     verify_hostname() {
       local current_hostname
-      local flake_hostname
 
-      current_hostname="$(hostname)"
+      current_hostname="$(${pkgs.nettools}/bin/hostname)"
 
-      # Extract the host value from flake.nix
-      if [ -f "$FLAKE_NIX_PATH" ]; then
-        flake_hostname=$(${pkgs.gnugrep}/bin/grep -E '^[[:space:]]*host[[:space:]]*=' "$FLAKE_NIX_PATH" | ${pkgs.gnused}/bin/sed 's/.*=[[:space:]]*"\([^"]*\)".*/\1/')
-
-        if [ -z "$flake_hostname" ]; then
-          echo "Error: Could not find 'host' variable in $FLAKE_NIX_PATH" >&2
-          exit 1
-        fi
-
-        if [ "$current_hostname" != "$flake_hostname" ]; then
-          echo "Error: Hostname mismatch!" >&2
-          echo "  Current hostname: '$current_hostname'" >&2
-          echo "  Flake.nix host:   '$flake_hostname'" >&2
-          echo "" >&2
-          echo "Hint: Run 'zcli update-host' to automatically update flake.nix" >&2
-          echo "      or manually edit $FLAKE_NIX_PATH" >&2
-          exit 1
-        fi
-      else
-        echo "Error: Flake.nix not found at $FLAKE_NIX_PATH" >&2
+      if [ "$current_hostname" != "$NIXOS_HOST" ]; then
+        echo "Error: Hostname mismatch!" >&2
+        echo "  Current hostname: '$current_hostname'" >&2
+        echo "  Configured host:  '$NIXOS_HOST'" >&2
+        echo "" >&2
+        echo "Hint: build the configuration for this machine, e.g." >&2
+        echo "      nh os switch --hostname '$current_hostname'" >&2
         exit 1
       fi
 
       # Also check if host folder exists
-      local folder="$HOME/$PROJECT/hosts/$current_hostname"
+      local folder="$HOME/$PROJECT/hosts/$NIXOS_HOST"
       if [ ! -d "$folder" ]; then
         echo "Error: Matching host not found in $PROJECT, Missing folder: $folder" >&2
         exit 1
@@ -202,8 +178,8 @@ in
       echo "  rebuild-boot    - Rebuild and set as boot default (activates on next restart)."
       echo "  trim            - Trim filesystems to improve SSD performance."
       echo "  update          - Update the flake and rebuild the system."
-      echo "  update-host     - Auto set host and profile in flake.nix."
-      echo "                    (Opt: zcli update-host [hostname] [profile])"
+      echo "  update-host     - Set GPU profile for a device in hosts/devices.nix."
+      echo "                    (Opt: zcli update-host [profile])"
       echo ""
       echo "Options for rebuild, rebuild-boot, and update commands:"
       echo "  --dry, -n       - Show what would be done without doing it"
@@ -274,7 +250,7 @@ in
           elif $has_nvidia && $has_intel; then
             detected_profile="nvidia-laptop"
           elif $has_nvidia && $has_amd; then
-            detected_profile="amd-hybrid"
+            detected_profile="amd-nvidia-hybrid"
           elif $has_nvidia; then
             detected_profile="nvidia"
           elif $has_amd; then
@@ -419,7 +395,7 @@ in
         extra_args=$(parse_nh_args "$@")
 
         echo "Starting NixOS rebuild for host: $(${pkgs.nettools}/bin/hostname)"
-        if eval "${pkgs.nh}/bin/nh os switch --diff always --hostname '$PROFILE' $extra_args"; then
+        if eval "${pkgs.nh}/bin/nh os switch --diff always --hostname '$NIXOS_HOST' $extra_args"; then
           echo "Rebuild finished successfully"
         else
           echo "Rebuild Failed" >&2
@@ -435,7 +411,7 @@ in
 
         echo "Starting NixOS rebuild (boot) for host: $(${pkgs.nettools}/bin/hostname)"
         echo "Note: Configuration will be activated on next reboot"
-        if eval "${pkgs.nh}/bin/nh os boot --diff always --hostname '$PROFILE' $extra_args"; then
+        if eval "${pkgs.nh}/bin/nh os boot --diff always --hostname '$NIXOS_HOST' $extra_args"; then
           echo "Rebuild-boot finished successfully"
           echo "New configuration set as boot default - restart to activate"
         else
@@ -463,7 +439,7 @@ in
         extra_args=$(parse_nh_args "$@")
 
         echo "Updating flake and rebuilding system for host: $(${pkgs.nettools}/bin/hostname)"
-        if eval "${pkgs.nh}/bin/nh os switch --diff always --hostname '$PROFILE' --update $extra_args"; then
+        if eval "${pkgs.nh}/bin/nh os switch --diff always --hostname '$NIXOS_HOST' --update $extra_args"; then
           echo "Update and rebuild finished successfully"
         else
           echo "Update and rebuild Failed" >&2
@@ -471,49 +447,39 @@ in
         fi
         ;;
       update-host)
-        target_hostname=""
+        target_hostname="$NIXOS_HOST"
         target_profile=""
 
         if [ "$#" -eq 3 ]; then # zcli update-host <hostname> <profile>
           target_hostname="$2"
           target_profile="$3"
-        elif [ "$#" -eq 1 ]; then # zcli update-host (auto-detect)
-          echo "Attempting to auto-detect hostname and GPU profile..."
-          target_hostname=$(${pkgs.nettools}/bin/hostname)
+        elif [ "$#" -eq 2 ]; then # zcli update-host <profile>
+          target_profile="$2"
+        else # zcli update-host (auto-detect profile for this machine)
+          echo "Attempting to auto-detect GPU profile..."
           target_profile=$(detect_gpu_profile)
+        fi
 
-          if [ -z "$target_profile" ]; then
-            echo "Error: Could not auto-detect a specific GPU profile. Please provide it manually." >&2
-            echo "Usage: zcli update-host [hostname] [profile]" >&2
-            exit 1
-          fi
-          echo "Auto-detected Hostname: $target_hostname"
-          echo "Auto-detected Profile: $target_profile"
-        else
-          echo "Error: Invalid number of arguments for 'update-host'." >&2
-          echo "Usage: zcli update-host [hostname] [profile]" >&2
+        if [ -z "$target_profile" ]; then
+          echo "Error: Could not auto-detect a specific GPU profile. Please provide it manually." >&2
+          echo "Usage: zcli update-host [profile] | zcli update-host <hostname> <profile>" >&2
           exit 1
         fi
 
-        echo "Updating $FLAKE_NIX_PATH..."
-
-        # Update host
-        if ${pkgs.gnused}/bin/sed -i "s/^[[:space:]]*host[[:space:]]*=[[:space:]]*\".*\"/    host = \"$target_hostname\"/" "$FLAKE_NIX_PATH"; then
-          echo "Successfully updated host to: $target_hostname"
-        else
-          echo "Error: Failed to update host in $FLAKE_NIX_PATH" >&2
+        if [ ! -f "$DEVICES_NIX_PATH" ]; then
+          echo "Error: Device registry not found: $DEVICES_NIX_PATH" >&2
           exit 1
         fi
 
-        # Update profile
-        if ${pkgs.gnused}/bin/sed -i "s/^[[:space:]]*profile[[:space:]]*=[[:space:]]*\".*\"/    profile = \"$target_profile\"/" "$FLAKE_NIX_PATH"; then
-          echo "Successfully updated profile to: $target_profile"
-        else
-          echo "Error: Failed to update profile in $FLAKE_NIX_PATH" >&2
+        if ! ${pkgs.gnugrep}/bin/grep -qE "^[[:space:]]*$target_hostname[[:space:]]*=" "$DEVICES_NIX_PATH"; then
+          echo "Error: Host '$target_hostname' is not registered in $DEVICES_NIX_PATH" >&2
           exit 1
         fi
 
-        echo "Flake.nix updated successfully!"
+        # Replace the profile inside this host's block in the registry.
+        ${pkgs.gnused}/bin/sed -i "/^[[:space:]]*$target_hostname[[:space:]]*=/,/^[[:space:]]*};/ s/profile[[:space:]]*=[[:space:]]*\"[^\"]*\"/profile = \"$target_profile\"/" "$DEVICES_NIX_PATH"
+
+        echo "Set GPU profile for '$target_hostname' to '$target_profile' in $DEVICES_NIX_PATH"
         ;;
       add-host)
         hostname=""
@@ -539,7 +505,7 @@ in
         ${pkgs.coreutils}/bin/cp -r "$HOME/$PROJECT/hosts/default" "$HOME/$PROJECT/hosts/$hostname"
 
         detected_profile=""
-        if [[ -n "$profile_arg" && "$profile_arg" =~ ^(intel|amd|nvidia|nvidia-laptop|amd-hybrid|vm)$ ]]; then
+        if [[ -n "$profile_arg" && "$profile_arg" =~ ^(intel|amd|nvidia|nvidia-laptop|amd-nvidia-hybrid|vm)$ ]]; then
           detected_profile="$profile_arg"
         else
           echo "Detecting GPU profile..."
@@ -548,17 +514,18 @@ in
           read -p "Is this correct? (y/n) " -n 1 -r
           echo
           if [[ $REPLY =~ ^[Nn]$ ]]; then
-            read -p "Enter the correct profile (intel, amd, nvidia, nvidia-laptop, amd-hybrid, vm): " new_profile
-            while [[ ! "$new_profile" =~ ^(intel|amd|nvidia|nvidia-laptop|amd-hybrid|vm)$ ]]; do
-              echo "Invalid profile. Please enter one of the following: intel, amd, nvidia, nvidia-laptop, amd-hybrid, vm"
+            read -p "Enter the correct profile (intel, amd, nvidia, nvidia-laptop, amd-nvidia-hybrid, vm): " new_profile
+            while [[ ! "$new_profile" =~ ^(intel|amd|nvidia|nvidia-laptop|amd-nvidia-hybrid|vm)$ ]]; do
+              echo "Invalid profile. Please enter one of the following: intel, amd, nvidia, nvidia-laptop, amd-nvidia-hybrid, vm"
               read -p "Enter the correct profile: " new_profile
             done
             detected_profile=$new_profile
           fi
         fi
 
-        echo "Setting profile to '$detected_profile'..."
-        ${pkgs.gnused}/bin/sed -i "s/profile = .*/profile = \"$detected_profile\";/" "$HOME/$PROJECT/hosts/$hostname/default.nix"
+        echo "Registering '$hostname' with profile '$detected_profile'..."
+        ${pkgs.gnused}/bin/sed -i '$d' "$DEVICES_NIX_PATH"
+        ${pkgs.coreutils}/bin/printf '  %s = {\n    profile = "%s";\n    username = "%s";\n  };\n}\n' "$hostname" "$detected_profile" "$hostname" >> "$DEVICES_NIX_PATH"
 
         read -p "Generate new hardware.nix? (y/n) " -n 1 -r
         echo
@@ -590,6 +557,7 @@ in
         if [[ $REPLY =~ ^[Yy]$ ]]; then
           echo "Deleting host '$hostname'..."
           ${pkgs.coreutils}/bin/rm -rf "$HOME/$PROJECT/hosts/$hostname"
+          ${pkgs.gnused}/bin/sed -i "/^[[:space:]]*$hostname[[:space:]]*=/,/^[[:space:]]*};/d" "$DEVICES_NIX_PATH"
           ${pkgs.git}/bin/git -C "$HOME/$PROJECT" add .
           echo "hostname: $hostname removed"
         else
@@ -645,7 +613,7 @@ in
                 echo "Enabling Doom Emacs in $host_vars_file..."
                 ensure_doom_enabled
                 echo "Rebuilding system so user modules are applied..."
-                if ${pkgs.nh}/bin/nh os switch --diff always --hostname "$PROFILE"; then
+                if ${pkgs.nh}/bin/nh os switch --diff always --hostname "$NIXOS_HOST"; then
                   echo "Rebuild complete. Proceeding with Doom installation."
                 else
                   echo "Error: Rebuild failed. Please fix the build and re-run 'zcli doom install'." >&2

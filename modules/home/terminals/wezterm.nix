@@ -1,4 +1,10 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  host,
+  ...
+}: let
+  inherit (import ../../../hosts/${host}/variables.nix) weztermFontSize;
+in {
   programs.wezterm = {
     enable = true;
     package = pkgs.wezterm;
@@ -35,7 +41,7 @@
 
       config.window_background_opacity = 0.90
       config.color_scheme = "nightfox"
-      config.font_size = 18
+      config.font_size = ${toString weztermFontSize}
       config.font = wezterm.font("FiraCode", { weight = "Regular", italic = false })
 
       config.window_padding = {

@@ -53,6 +53,7 @@
   # Kitty, ghostty, wezterm, alacritty
   # Note: kitty, wezterm, alacritty have to be enabled above
   terminal = "wezterm"; # Set Default System Terminal
+  weztermFontSize = 12; # WezTerm font size for this host
 
   keyboardLayout = "us";
   keyboardVariant = "";

@@ -25,7 +25,7 @@
 
       eval $(opam env)
       export PATH="$PATH:$(go env GOPATH)/bin"
-      export PATH="$PATH:/home/ikta/.cargo/bin"
+      export PATH="$PATH:$HOME/.cargo/bin"
       export PATH="$PATH:$HOME/.local/bin"
       export PATH="$PATH:$HOME/.npm-global/bin"
       alias zed="zeditor"

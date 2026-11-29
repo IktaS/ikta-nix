@@ -251,7 +251,8 @@ Key flake inputs:
 ## Important Notes
 
 1. **Always format with alejandra** before committing
-2. **Test changes with `dry-build`** before applying
+2. **Only use `dry-build` when encountering trouble building** - do not run
+   a dry run for every simple change; just rebuild and switch as usual
 3. **Back up configuration** before major changes
 4. **Use descriptive commit messages**
 5. **Keep secrets out of the repo** (use home-manager secrets or environment variables)

@@ -35,7 +35,7 @@
 
       config.window_background_opacity = 0.90
       config.color_scheme = "nightfox"
-      config.font_size = 12
+      config.font_size = 18
       config.font = wezterm.font("FiraCode", { weight = "Regular", italic = false })
 
       config.window_padding = {

@@ -56,6 +56,7 @@ in {
       ./scripts
       ./scripts/gemini-cli.nix
       ./stylix.nix
+      ./surfshark.nix
       ./swappy.nix
       ./swaync.nix
       ./tealdeer.nix

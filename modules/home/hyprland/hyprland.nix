@@ -92,9 +92,14 @@ in {
           float_switch_override_focus = 0;
           sensitivity = 0;
           touchpad = {
-            natural_scroll = true;
+            natural_scroll = false;
             disable_while_typing = true;
             scroll_factor = 0.8;
+            tap-to-click = true;
+            tap-and-drag = true;
+            drag_lock = 2;
+            clickfinger_behavior = false;
+            middle_button_emulation = true;
           };
         }
         // lib.optionalAttrs (hyprKbVariant != "") {kb_variant = hyprKbVariant;};

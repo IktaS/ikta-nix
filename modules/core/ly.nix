@@ -1,14 +1,18 @@
 {
   lib,
   username,
+  host,
   ...
-}: {
+}: let
+  vars = import ../../hosts/${host}/variables.nix;
+  autoLogin = vars.autoLogin or true;
+in {
   config = {
     # Prefer ly when TUI is selected; avoid greetd conflicts
     services.greetd.enable = lib.mkDefault false;
 
     services.displayManager.autoLogin = {
-      enable = true;
+      enable = autoLogin;
       user = "${username}";
     };
 

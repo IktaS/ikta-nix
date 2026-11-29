@@ -60,9 +60,9 @@
     ...
   } @ inputs: let
     system = "x86_64-linux";
-    host = "ikta";
-    profile = "nvidia";
-    username = "ikta";
+    host = "ikta-laptop";
+    profile = "amd-nvidia-hybrid";
+    username = "ikta-laptop";
 
     # Deduplicate nixosConfigurations while preserving the top-level 'profile'
     mkNixosConfig = gpuProfile:

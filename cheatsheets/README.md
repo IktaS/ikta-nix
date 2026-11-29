@@ -28,6 +28,8 @@ These documents cover both general usage and the specific configuration as defin
   - [Window Rules](hyprland/hyprland.windowrules.cheatsheet.md)
 - Yazi
   - [Keymap](yazi/yazi.keymap.cheatsheet.md)
+- Troubleshooting
+  - [Vesktop blank page](troubleshooting/vesktop-blank-page.md)
 
 ## 📚 How to use
 - Browse the area you care about (e.g., Emacs, Ghostty).
@@ -57,8 +59,10 @@ cheatsheets/
 ├── hyprland/
 │   ├── hyprland.binds.cheatsheet.md
 │   └── hyprland.windowrules.cheatsheet.md
-└── yazi/
-    └── yazi.keymap.cheatsheet.md
+├── yazi/
+│   └── yazi.keymap.cheatsheet.md
+└── troubleshooting/
+    └── vesktop-blank-page.md
 ```
 
 ## 🛠️ Notes

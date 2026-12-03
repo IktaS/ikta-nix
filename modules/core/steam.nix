@@ -1,36 +1,55 @@
-{pkgs, ...}: {
-  programs = {
-    steam = {
-      enable = true;
-      remotePlay.openFirewall = true;
-      dedicatedServer.openFirewall = true;
-      gamescopeSession.enable = true;
-      extraCompatPackages = [pkgs.proton-ge-bin];
-      extest.enable = true;
-      package = pkgs.steam.override {
-        extraEnv = {
-          MANGOHUD = "1";
-          MANGOHUD_CONFIG = "read_cfg,no_display";
-          GAMEMODERUN = "1";
-          AMD_VULKAN_ICD = "RADV";
-          VKD3D_CONFIG = "dxr,dxr11";
-          PROTON_ADD_CONFIG = "fsr4rdna3";
-          PROTON_LOCAL_SHADER_CACHE = "1";
-          MESA_SHARDER_CACHE_MAX_SIZE = "16G";
-          WINE_VK_VULKAN_ONLY = "1";
-          MESA_GLSL_CACHE_MAX_SIZE = "16G";
-          WIDEDLLOVEERRIDES = "diinput8,dxgi,dsound=n,b";
+{
+  lib,
+  pkgs,
+  config,
+  ...
+}: let
+  cfg = config.gaming.steam;
+in {
+  options.gaming.steam.mangohud = {
+    enable = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Enable MangoHud for games launched through Steam.";
+    };
+    config = lib.mkOption {
+      type = lib.types.str;
+      default = "read_cfg,no_display";
+      description = "MangoHud configuration string passed to games (default keeps the HUD hidden and only reads the global config).";
+    };
+  };
+
+  config = {
+    programs = {
+      steam = {
+        enable = true;
+        remotePlay.openFirewall = true;
+        dedicatedServer.openFirewall = true;
+        gamescopeSession.enable = true;
+        extraCompatPackages = [pkgs.proton-ge-bin];
+        extest.enable = true;
+        package = pkgs.steam.override {
+          extraEnv =
+            {
+              PROTON_LOCAL_SHADER_CACHE = "1";
+              MESA_SHADER_CACHE_MAX_SIZE = "16G";
+              MESA_GLSL_CACHE_MAX_SIZE = "16G";
+            }
+            // lib.optionalAttrs cfg.mangohud.enable {
+              MANGOHUD = "1";
+              MANGOHUD_CONFIG = cfg.mangohud.config;
+            };
         };
       };
-    };
 
-    gamescope = {
-      enable = true;
-      capSysNice = true;
-      args = [
-        "--rt"
-        "--expose-wayland"
-      ];
+      gamescope = {
+        enable = true;
+        capSysNice = true;
+        args = [
+          "--rt"
+          "--expose-wayland"
+        ];
+      };
     };
   };
 }

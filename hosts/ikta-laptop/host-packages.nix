@@ -13,7 +13,6 @@
     bruno
     gamemode
     godot
-    chromium
     osu-lazer
     krita
     libreoffice

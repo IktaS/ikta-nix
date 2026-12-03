@@ -13,7 +13,6 @@
     bruno
     gamemode
     godot
-    chromium
     osu-lazer
     krita
     libreoffice
@@ -21,6 +20,7 @@
     prismlauncher
     alsa-scarlett-gui
     esptool
+    t3code
     kdePackages.kdenlive
     fritzing
     (pkgsUnstable.makemkv.overrideAttrs (old: {

@@ -43,7 +43,16 @@
 
   # Program Options
   # Set Default Browser
-  browser = "chromium";
+  browser = "zen-beta";
+
+  # Default applications for xdg-mime (opened by other apps / links)
+  mimeDefaultApps = {
+    "x-scheme-handler/http" = ["zen-beta.desktop"];
+    "x-scheme-handler/https" = ["zen-beta.desktop"];
+    "text/html" = ["zen-beta.desktop"];
+    "text/xml" = ["zen-beta.desktop"];
+    "application/xhtml+xml" = ["zen-beta.desktop"];
+  };
 
   # Available Options:
   # Kitty, ghostty, wezterm, alacritty

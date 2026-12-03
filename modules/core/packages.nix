@@ -47,7 +47,7 @@ in {
     allowUnfree = true;
     segger-jlink.acceptLicense = true;
   };
-  nixpkgs.config.permittedInsecurePackages = ["openssl-1.1.1w" "libsoup-2.74.3"];
+  nixpkgs.config.permittedInsecurePackages = ["openssl-1.1.1w"];
 
   environment.systemPackages = with pkgs;
     [

@@ -1,443 +1,201 @@
-_: {
-  wayland.windowManager.hyprland = {
-    extraConfig = ''
-      # Set float and centering for dialog boxes
-      rule = float(true), match:modal:1
-      rule = center(true), match:modal:1
+_: let
+  rule = name: match: effects: {inherit name match;} // effects;
+in {
+  wayland.windowManager.hyprland.settings = {
+    window_rule = [
+      (rule "modal-float" {modal = 1;} {float = true;})
+      (rule "modal-center" {modal = 1;} {center = true;})
 
-      windowrule {
-        name = Resolve
-        match:class = ^(\bresolve\b)$
-        match:xwayland = 1
-        no_blur = on
-      }
+      (rule "Resolve" {
+        class = ''^(\bresolve\b)$'';
+        xwayland = 1;
+      } {no_blur = true;})
+      (rule "Thunar" {class = ''^([Tt]hunar|org.gnome.Nautilus|[Pp]cmanfm-qt)$'';} {tag = "+file-manager";})
 
-      windowrule {
-        name = Thunar
-        match:class = ^([Tt]hunar|org.gnome.Nautilus|[Pp]cmanfm-qt)$
-        tag = +file-manager
-      }
-
-      windowrule {
-        name = Terminals
-        match:class = ^(com.mitchellh.ghostty|org.wezfurlong.wezterm|Alacritty|kitty|kitty-dropterm|dropterminal)$
-        tag = +terminal
-      }
-
-      windowrule {
-        name = Brave-browser
-        match:class = ^(Brave-browser(-beta|-dev|-unstable)?)$
-        tag = +browser
-      }
-
-      windowrule {
-        name = Firefox
-        match:class = ^([Ff]irefox|org.mozilla.firefox|[Ff]irefox-esr)$
-        tag = +browser
-      }
-
-      windowrule {
-        name = Google-chrome
-        match:class = ^([Gg]oogle-chrome(-beta|-dev|-unstable)?)$
-        tag = +browser
-      }
-
-      windowrule {
-        name = Chromium-browser
-        match:class = ^([Cc]hromium(-browser|-beta|-dev|-unstable)?)$
-        workspace = 2 silent
-        tag = +browser
-      }
-
-      windowrule {
-        name = Thorium-browser
-        match:class = ^([Tt]horium-browser|[Cc]achy-browser)$
-        tag = +browser
-      }
-
-      windowrule {
-        name = vscodium
-        match:class = ^(codium|codium-url-handler|VSCodium)$
-        tag = +projects
-      }
-
-      windowrule {
-        name = vscode
-        match:class = ^(VSCode|code-url-handler)$
-        tag = +projects
-      }
-
-      windowrule {
-        name = Discord
-        match:class = ^([Dd]iscord|[Ww]ebCord|[Vv]esktop)$
-        tag = +im
-      }
-
-      windowrule {
-        name = Ferdium
-        match:class = ^([Ff]erdium)$
-        center = on
-        float = on
-        size = 60% = 70%
-        tag = +im
-      }
-
-      windowrule {
-        name = Whatsapp
-        match:class = ^([Ww]hatsapp-for-linux)$
-        tag = +im
-      }
-
-      windowrule {
-        name = Telegram-desktop
-        match:class = ^(org.telegram.desktop|io.github.tdesktop_x64.TDesktop)$
-        tag = +im
-      }
-
-      windowrule {
-        name = teams-for-linux
-        match:class = ^(teams-for-linux)$
-        tag = +im
-      }
-
-      windowrule {
-        name = gamescope
-        match:class = ^(gamescope)$
-        tag = +games
-      }
-
-      windowrule {
-        name = steam-app
-        match:class = ^(steam_app\d+)$
-        tag = +games
-      }
-
-      windowrule {
-        name = Steam
-        match:class = ^([Ss]team)$
-        tag = +gamestore
-      }
-
-      windowrule {
-        name = Lutris
-        match:title = ^([Ll]utris)$
-        tag = +gamestore
-      }
-
-      windowrule {
-        name = heroicgameslauncher
-        match:class = ^(com.heroicgameslauncher.hgl)$
-        tag = +gamestore
-      }
-
-      windowrule {
-        name = gnome-disks
-        match:class = ^(gnome-disks|wihotspot(-gui)?)$
-        tag = +settings
-      }
-
-      windowrule {
-        name = rofi
-        match:class = ^([Rr]ofi)$
-        tag = +settings
-        no_blur = off
-      }
-
-      windowrule {
-        name = FileRoller
-        match:class = ^(file-roller|org.gnome.FileRoller)$
-        tag = +settings
-      }
-
-      windowrule {
-        name = NetworkManger
-        match:class = ^(nm-applet|nm-connection-editor|blueman-manager)$
-        tag = +settings
-      }
-
-      windowrule {
-        name = PlusAudio
-        match:class = ^(pavucontrol|org.pulseaudio.pavucontrol|com.saivert.pwvucontrol)$
-        center = on
-        tag = +settings
-        no_blur = off
-      }
-
-      windowrule {
-        name = nwg-look
-        match:class = ^(nwg-look|qt5ct|qt6ct|[Yy]ad)$
-        tag = +settings
-      }
-
-      windowrule {
-        name = xdg-desktop-portal-gtk
-        match:class = (xdg-desktop-portal-gtk)
-        tag = +settings
-      }
-
-      windowrule {
-        name = blueman
-        match:class = (.blueman-manager-wrapped)
-        tag = +settings
-      }
-
-      windowrule {
-        name = nwg-displays
-        match:class = (nwg-displays)
-        tag = +settings
-      }
-
-      windowrule {
-        name = Picture-in-Picture
-        match:title = ^(Picture-in-Picture)$
-        float = on
-        move = 72% = 7%
-        opacity = 0.95 = 0.75
-        pin = 0
-        keep_aspect_ratio = on
-      }
-
-      windowrule {
-        name = ThunarFileMgr
-        match:class = ([Tt]hunar)
-        match:title = negative:(.*[Tt]hunar.*)
-        center = on
-        float = on
-      }
-
-      windowrule {
-        name = Authentication-Required
-        match:title = ^(Authentication Required)$
-        center = on
-        float = on
-      }
-
-      windowrule {
-        name = IdleInhibit-fullscreen-1
-        match:class = ^(*)$
-        idle_inhibit = fullscreen
-      }
-
-      windowrule {
-        name = IdleInhibit-fullscreen-2
-        match:title = ^(*)$
-        idle_inhibit = fullscreen
-      }
-
-      windowrule {
-        name = IdleInhibit-fullscreen-3
-        match:fullscreen = 1
-        idle_inhibit = fullscreen
-      }
-
-      windowrule {
-        name = Settings-Tag
-        match:tag = settings*
-        float = on
-        opacity = 0.8 = 0.7
-        size = 70% = 70%
-        no_blur = off
-      }
-
-      windowrule {
-        name = WayPaper
-        match:class = ^([Ww]aypaper)$
-        float = on
-        no_blur = off
-      }
-
-      windowrule {
-        name = mpv-or-clapper
-        match:class = ^(mpv|com.github.rafostar.Clapper)$
-        float = on
-      }
-
-      windowrule {
-        name = codium-url-handler
-        match:class = (codium|codium-url-handler|VSCodium)
-        match:title = negative:(.*codium.*|.*VSCodium.*)
-        float = on
-      }
-
-      windowrule {
-        name = heroicgameslauncher-1
-        match:class = ^(com.heroicgameslauncher.hgl)$
-        match:title = negative:(Heroic Games Launcher)
-        float = on
-      }
-
-      windowrule {
-        name = Steam
-        match:class = ^([Ss]team)$
-        match:title = negative:^([Ss]team)$
-        float = on
-      }
-
-      windowrule {
-        name = Add-Folder
-        match:initial_title = (Add Folder to Workspace)
-        float = on
-        size = 70% = 60%
-      }
-
-      windowrule {
-        name = Open-File
-        match:initial_title = (Open Files)
-        float = on
-        size = 70% = 60%
-      }
-
-      windowrule {
-        name = Wants-to-Save
-        match:initial_title = (wants to save)
-        float = on
-      }
-
-      windowrule {
-        name = Browsers
-        match:tag = browser*
-        opacity = 1.0 = 1.0
-      }
-
-      windowrule {
-        name = Projects
-        match:tag = projects*
-        opacity = 0.9 = 0.8
-      }
-
-      windowrule {
-        name = Instant-Messaging
-        match:tag = im*
-        opacity = 0.94 = 0.86
-      }
-
-      windowrule {
-        name = File-Managers
-        match:tag = file-manager*
-        opacity = 0.9 = 0.8
-      }
-
-      windowrule {
-        name = Terminals-opacity
-        match:tag = terminal*
-        opacity = 0.8 = 0.7
-        no_blur = off
-      }
-
-      windowrule {
-        name = windowrule-77
-        match:class = ^(gedit|org.gnome.TextEditor|mousepad)$
-        opacity = 0.8 = 0.7
-      }
-
-      windowrule {
-        name = windowrule-78
-        match:class = ^(seahorse)$
-        opacity = 0.9 = 0.8
-      }
-
-      windowrule {
-        name = windowrule-79
-        match:tag = games*
-        no_blur = on
-      }
-
-      windowrule {
-        name = windowrule-80
-        match:tag = games*
-        fullscreen = on
-      }
-
-      windowrule {
-        name = qs-keybinds
-        match:title = ^(Hyprland Keybinds|Emacs Leader Keybinds|Kitty Configuration|WezTerm Configuration|Ghostty Configuration|Yazi Configuration)$
-        float = on
-        center = on
-        size = 55% = 66%
-      }
-
-      windowrule {
-        name = qs-cheatsheets
-        match:title = ^(Cheatsheets Viewer)$
-        float = on
-        center = on
-        size = 65% = 60%
-      }
-
-      windowrule {
-        name = qs-extended-viewers
-        match:title = ^(Hyprland Keybinds|Niri Keybinds|BSPWM Keybinds|i3 Keybinds|Sway Keybinds|DWM Keybinds|Emacs Leader Keybinds|Kitty Configuration|WezTerm Configuration|Ghostty Configuration|Yazi Configuration|Cheatsheets Viewer|Documentation Viewer)$
-        float = on
-        center = on
-        size = 55% = 66%
-      }
-
-      windowrule {
-        name = QS-Wallpapers
-        match:class = ^(org\.qt-project\.qml)$
-        match:title = ^(Wallpapers)$
-        border_size = 0
-        float = on
-        no_blur = on
-        no_shadow = on
-        rounding = 12
-      }
-
-      windowrule {
-        name = QA-Video-Wallpapers
-        match:class = ^(org\.qt-project\.qml)$
-        match:title = ^(Video Wallpapers)$
-        border_size = 0
-        center = on
-        float = on
-        no_blur = on
-        no_shadow = on
-        rounding = 12
-      }
-
-      windowrule {
-        name = QS-wlogout
-        match:class = ^(org\.qt-project\.qml)$
-        match:title = ^(qs-wlogout)$
-        border_size = 0
-        center = on
-        float = on
-        opacity = 1.0 = 1.0
-        rounding = 20
-      }
-
-      windowrule {
-        name = QA-Panels
-        match:class = ^(org\.qt-project\.qml)$
-        match:title = ^(Panels)$
-        center = on
-        float = on
-        no_blur = on
-        no_shadow = on
-        rounding = 12
-      }
-
-      windowrule {
-        name = QS-Cheatsheets
-        match:class = ^(org\.qt-project\.qml)$
-        match:title = ^(Cheatsheets Viewer)$
-        border_size = 0
-        center = on
-        float = on
-        no_shadow = on
-        rounding = 12
-      }
-
-      windowrule {
-        name = QS-Documentation-Viewer
-        match:class = ^(org\.qt-project\.qml)$
-        match:title = ^(Documentation Viewer)$
-        border_size = 0
-        center = on
-        float = on
-        no_shadow = on
-        rounding = 12
-      }
-    '';
+      (rule "Terminals" {class = ''^(com.mitchellh.ghostty|org.wezfurlong.wezterm|Alacritty|kitty|kitty-dropterm|dropterminal)$'';} {tag = "+terminal";})
+      (rule "Brave-browser" {class = ''^(Brave-browser(-beta|-dev|-unstable)?)$'';} {tag = "+browser";})
+      (rule "Firefox" {class = ''^([Ff]irefox|org.mozilla.firefox|[Ff]irefox-esr)$'';} {tag = "+browser";})
+      (rule "Google-chrome" {class = ''^([Gg]oogle-chrome(-beta|-dev|-unstable)?)$'';} {tag = "+browser";})
+      (rule "Chromium-browser" {class = ''^([Cc]hromium(-browser|-beta|-dev|-unstable)?)$'';} {
+        workspace = "2 silent";
+        tag = "+browser";
+      })
+      (rule "Zen-browser" {class = ''^[Zz]en(-beta|-twilight)?$'';} {tag = "+browser";})
+      (rule "Thorium-browser" {class = ''^([Tt]horium-browser|[Cc]achy-browser)$'';} {tag = "+browser";})
+      (rule "vscodium" {class = ''^(codium|codium-url-handler|VSCodium)$'';} {tag = "+projects";})
+      (rule "vscode" {class = ''^(VSCode|code-url-handler)$'';} {tag = "+projects";})
+      (rule "Discord" {class = ''^([Dd]iscord|[Ww]ebCord|[Vv]esktop)$'';} {tag = "+im";})
+      (rule "Ferdium" {class = ''^([Ff]erdium)$'';} {
+        center = true;
+        float = true;
+        size = "60% 70%";
+        tag = "+im";
+      })
+      (rule "Whatsapp" {class = ''^([Ww]hatsapp-for-linux)$'';} {tag = "+im";})
+      (rule "Telegram-desktop" {class = ''^(org.telegram.desktop|io.github.tdesktop_x64.TDesktop)$'';} {tag = "+im";})
+      (rule "teams-for-linux" {class = ''^(teams-for-linux)$'';} {tag = "+im";})
+      (rule "gamescope" {class = ''^(gamescope)$'';} {tag = "+games";})
+      (rule "steam-app" {class = ''^(steam_app\d+)$'';} {tag = "+games";})
+      (rule "Steam" {class = ''^([Ss]team)$'';} {tag = "+gamestore";})
+      (rule "Lutris" {title = ''^([Ll]utris)$'';} {tag = "+gamestore";})
+      (rule "heroicgameslauncher" {class = ''^(com.heroicgameslauncher.hgl)$'';} {tag = "+gamestore";})
+      (rule "gnome-disks" {class = ''^(gnome-disks|wihotspot(-gui)?)$'';} {tag = "+settings";})
+      (rule "rofi" {class = ''^([Rr]ofi)$'';} {
+        tag = "+settings";
+        no_blur = false;
+      })
+      (rule "FileRoller" {class = ''^(file-roller|org.gnome.FileRoller)$'';} {tag = "+settings";})
+      (rule "NetworkManger" {class = ''^(nm-applet|nm-connection-editor|blueman-manager)$'';} {tag = "+settings";})
+      (rule "PlusAudio" {class = ''^(pavucontrol|org.pulseaudio.pavucontrol|com.saivert.pwvucontrol)$'';} {
+        center = true;
+        tag = "+settings";
+        no_blur = false;
+      })
+      (rule "nwg-look" {class = ''^(nwg-look|qt5ct|qt6ct|[Yy]ad)$'';} {tag = "+settings";})
+      (rule "xdg-desktop-portal-gtk" {class = "(xdg-desktop-portal-gtk)";} {tag = "+settings";})
+      (rule "blueman" {class = "(.blueman-manager-wrapped)";} {tag = "+settings";})
+      (rule "nwg-displays" {class = "(nwg-displays)";} {tag = "+settings";})
+      (rule "Picture-in-Picture" {title = ''^(Picture-in-Picture)$'';} {
+        float = true;
+        move = "72% 7%";
+        opacity = "0.95 0.75";
+        pin = false;
+        keep_aspect_ratio = true;
+      })
+      (rule "ThunarFileMgr" {
+          class = "([Tt]hunar)";
+          title = "negative:(.*[Tt]hunar.*)";
+        } {
+          center = true;
+          float = true;
+        })
+      (rule "Authentication-Required" {title = ''^(Authentication Required)$'';} {
+        center = true;
+        float = true;
+      })
+      (rule "IdleInhibit-fullscreen-1" {class = ".*";} {idle_inhibit = "fullscreen";})
+      (rule "IdleInhibit-fullscreen-2" {title = ".*";} {idle_inhibit = "fullscreen";})
+      (rule "IdleInhibit-fullscreen-3" {fullscreen = 1;} {idle_inhibit = "fullscreen";})
+      (rule "Settings-Tag" {tag = "settings*";} {
+        float = true;
+        opacity = "0.8 0.7";
+        size = "70% 70%";
+        no_blur = false;
+      })
+      (rule "WayPaper" {class = ''^([Ww]aypaper)$'';} {
+        float = true;
+        no_blur = false;
+      })
+      (rule "mpv-or-clapper" {class = ''^(mpv|com.github.rafostar.Clapper)$'';} {float = true;})
+      (rule "codium-url-handler" {
+        class = "(codium|codium-url-handler|VSCodium)";
+        title = "negative:(.*codium.*|.*VSCodium.*)";
+      } {float = true;})
+      (rule "heroicgameslauncher-1" {
+        class = ''^(com.heroicgameslauncher.hgl)$'';
+        title = "negative:(Heroic Games Launcher)";
+      } {float = true;})
+      (rule "Steam-negative-title" {
+        class = ''^([Ss]team)$'';
+        title = "negative:^([Ss]team)$";
+      } {float = true;})
+      (rule "Add-Folder" {initial_title = "(Add Folder to Workspace)";} {
+        float = true;
+        size = "70% 60%";
+      })
+      (rule "Open-File" {initial_title = "(Open Files)";} {
+        float = true;
+        size = "70% 60%";
+      })
+      (rule "Wants-to-Save" {initial_title = "(wants to save)";} {float = true;})
+      (rule "Browsers" {tag = "browser*";} {opacity = "1.0 1.0";})
+      (rule "Projects" {tag = "projects*";} {opacity = "0.9 0.8";})
+      (rule "Instant-Messaging" {tag = "im*";} {opacity = "0.94 0.86";})
+      (rule "File-Managers" {tag = "file-manager*";} {opacity = "0.9 0.8";})
+      (rule "Terminals-opacity" {tag = "terminal*";} {
+        opacity = "0.8 0.7";
+        no_blur = false;
+      })
+      (rule "windowrule-77" {class = ''^(gedit|org.gnome.TextEditor|mousepad)$'';} {opacity = "0.8 0.7";})
+      (rule "windowrule-78" {class = ''^(seahorse)$'';} {opacity = "0.9 0.8";})
+      (rule "windowrule-79" {tag = "games*";} {no_blur = true;})
+      (rule "windowrule-80" {tag = "games*";} {fullscreen = true;})
+      (rule "qs-keybinds" {title = ''^(Hyprland Keybinds|Emacs Leader Keybinds|Kitty Configuration|WezTerm Configuration|Ghostty Configuration|Yazi Configuration)$'';} {
+        float = true;
+        center = true;
+        size = "55% 66%";
+      })
+      (rule "qs-cheatsheets" {title = ''^(Cheatsheets Viewer)$'';} {
+        float = true;
+        center = true;
+        size = "65% 60%";
+      })
+      (rule "qs-extended-viewers" {title = ''^(Hyprland Keybinds|Niri Keybinds|BSPWM Keybinds|i3 Keybinds|Sway Keybinds|DWM Keybinds|Emacs Leader Keybinds|Kitty Configuration|WezTerm Configuration|Ghostty Configuration|Yazi Configuration|Cheatsheets Viewer|Documentation Viewer)$'';} {
+        float = true;
+        center = true;
+        size = "55% 66%";
+      })
+      (rule "QS-Wallpapers" {
+          class = ''^(org\.qt-project\.qml)$'';
+          title = ''^(Wallpapers)$'';
+        } {
+          border_size = 0;
+          float = true;
+          no_blur = true;
+          no_shadow = true;
+          rounding = 12;
+        })
+      (rule "QA-Video-Wallpapers" {
+          class = ''^(org\.qt-project\.qml)$'';
+          title = ''^(Video Wallpapers)$'';
+        } {
+          border_size = 0;
+          center = true;
+          float = true;
+          no_blur = true;
+          no_shadow = true;
+          rounding = 12;
+        })
+      (rule "QS-wlogout" {
+          class = ''^(org\.qt-project\.qml)$'';
+          title = ''^(qs-wlogout)$'';
+        } {
+          border_size = 0;
+          center = true;
+          float = true;
+          opacity = "1.0 1.0";
+          rounding = 20;
+        })
+      (rule "QA-Panels" {
+          class = ''^(org\.qt-project\.qml)$'';
+          title = ''^(Panels)$'';
+        } {
+          center = true;
+          float = true;
+          no_blur = true;
+          no_shadow = true;
+          rounding = 12;
+        })
+      (rule "QS-Cheatsheets" {
+          class = ''^(org\.qt-project\.qml)$'';
+          title = ''^(Cheatsheets Viewer)$'';
+        } {
+          border_size = 0;
+          center = true;
+          float = true;
+          no_shadow = true;
+          rounding = 12;
+        })
+      (rule "QS-Documentation-Viewer" {
+          class = ''^(org\.qt-project\.qml)$'';
+          title = ''^(Documentation Viewer)$'';
+        } {
+          border_size = 0;
+          center = true;
+          float = true;
+          no_shadow = true;
+          rounding = 12;
+        })
+    ];
   };
 }

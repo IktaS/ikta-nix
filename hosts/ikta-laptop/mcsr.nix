@@ -11,8 +11,9 @@ in {
     mcsrPkgs.paceman-tracker
   ];
 
+  # See hosts/ikta/mcsr.nix: exporting LD_PRELOAD session-wide breaks binaries
+  # from a newer generation after a glibc bump. Scope jemalloc to Minecraft.
   environment.sessionVariables = {
-    LD_PRELOAD = "${pkgs.jemalloc}/lib/libjemalloc.so.2";
     LD_LIBRARY_PATH = ["${pkgs.libXtst}/lib"];
   };
 }

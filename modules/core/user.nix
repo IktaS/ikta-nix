@@ -28,6 +28,10 @@ in {
         username = "${username}";
         homeDirectory = "/home/${username}";
         stateVersion = "23.11";
+        # This flake tracks nixpkgs-unstable while Home Manager master still
+        # advertises the last stable release (26.11), so its release check
+        # always warns. The combination is intentional.
+        enableNixpkgsReleaseCheck = false;
       };
     };
   };

@@ -68,7 +68,6 @@ in {
       ./zen-browser.nix
       ./zoxide.nix
       ./zsh
-      ./chromium.nix
       ./editors/zed.nix
       ./orca-slicer.nix
       # ./rquickshare.nix # disabled: upstream Tauri version mismatch

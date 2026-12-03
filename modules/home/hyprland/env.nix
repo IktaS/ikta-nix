@@ -1,7 +1,11 @@
-{...}: {
+{
+  pkgs,
+  lib,
+  ...
+}: {
   wayland.windowManager.hyprland = {
     settings = {
-      env = [
+      env = map (import ./lib.nix {inherit lib pkgs;}).mkEnv [
         "NIXOS_OZONE_WL, 1"
         "NIXPKGS_ALLOW_UNFREE, 1"
         "XDG_CURRENT_DESKTOP, Hyprland"

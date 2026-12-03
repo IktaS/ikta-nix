@@ -3,10 +3,11 @@
   inputs,
   ...
 }: let
-  # Prefer explicit package name if available; fall back to default
+  # Use the unwrapped build so policies can be applied before wrapping.
+  # (The modern nixpkgs firefox wrapper rejects a `policies` argument;
+  # policies are now consumed by the unwrapped derivation itself.)
   base =
-    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.zen-browser
-    or inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta-unwrapped;
 
   # Settings currently configured through Zen's UI. They are applied as
   # defaults (Status = "default"), so an explicit user value still wins.
@@ -58,7 +59,9 @@
     };
   };
 
-  zenPkg = base.override {inherit policies;};
+  zenPkg = pkgs.wrapFirefox (base.override {inherit policies;}) {
+    icon = "zen-browser";
+  };
 in {
   # Install Zen Browser for the user, with default extensions and preferences
   home.packages = [zenPkg];

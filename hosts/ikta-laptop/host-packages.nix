@@ -14,6 +14,7 @@
     gamemode
     godot
     osu-lazer
+    torrential
     krita
     libreoffice
     inkscape

@@ -1051,7 +1051,7 @@ pkgs.writeShellScriptBin "keybinds-parser" ''
                 if (low ~ /(kitty|wezterm|alacritty|foot|st|ghostty)/) cat="terminal"
                 else if (low ~ /(emacs|code|vscode|gedit|nvim|vim|geany)/) cat="editor"
                 else if (low ~ /(rofi|wofi|dmenu)/) cat="launcher"
-                else if (low ~ /(thunar|nautilus|dolphin)/) cat="app"
+                else if (low ~ /(luciole|thunar|nautilus|dolphin)/) cat="app"
                 else if (low ~ /(flameshot|screenshot)/) cat="screenshot"
                 else if (low ~ /(pamixer|pactl|wpctl|brightnessctl|xbacklight|xf86audio|xf86monbrightness)/) cat="media"
                 else if (low ~ /(chrome|chromium|firefox|brave|browser)/) cat="browser"

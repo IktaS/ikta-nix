@@ -56,7 +56,7 @@ in {
           "$modifier ALT,C, Color Picker, exec, hyprpicker -a"
           "$modifier,G, GIMP, exec, gimp"
           "$modifier SHIFT,T, Dropdown Terminal, exec, sh -lc 'DropTerminal'"
-          "$modifier,T, Thunar, exec, thunar"
+          "$modifier,T, Luciole, exec, luciole"
           "$modifier ALT,M, Audio Control, exec, pavucontrol"
           # ============= WINDOW MANAGEMENT =============
           "$modifier,Q, Kill Active Window, killactive,"

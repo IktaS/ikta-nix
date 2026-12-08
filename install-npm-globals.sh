@@ -20,9 +20,9 @@ NPM_PREFIX="${NPM_PREFIX:-$HOME/.npm-global}"
 #   ./install-npm-globals.sh forgecad@1.0.0
 PACKAGES=(
   "@openai/codex"
+  "@opencode/cli"
   "electrobun"
   "forgecad"
-  "opencode-ai"
 )
 
 print_header() {
@@ -62,6 +62,14 @@ print_header "Installing global packages"
 
 if [ "$#" -gt 0 ]; then
   PACKAGES=("$@")
+fi
+
+# opencode-ai is the legacy package name; it and @opencode/cli both ship an
+# `opencode` binary, so keeping both installed leaves a broken/conflicting
+# symlink in $NPM_PREFIX/bin.
+if npm ls -g --depth=0 opencode-ai &>/dev/null; then
+  echo -e "${CYAN}-> removing legacy opencode-ai${NC}"
+  npm uninstall -g opencode-ai
 fi
 
 failed=()

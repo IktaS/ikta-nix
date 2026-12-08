@@ -25,6 +25,8 @@ in {
     (
       if vars.displayManager == "tui"
       then ./ly.nix
+      else if vars.displayManager == "noctalia-greeter"
+      then ./noctalia-greeter.nix
       else ./sddm.nix
     )
     ./security.nix
@@ -35,7 +37,7 @@ in {
     ./syncthing.nix
     ./system.nix
     ./tailscale.nix
-    ./thunar.nix
+    ./luciole.nix
     ./user.nix
     ./virtualisation.nix
     ./vlc.nix

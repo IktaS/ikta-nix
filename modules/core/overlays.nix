@@ -70,5 +70,13 @@
           };
       });
     })
+    # torrential is not in nixpkgs; build it from the sources pinned in flake.nix.
+    (_final: prev: {
+      torrential = prev.callPackage ../../pkgs/torrential {
+        torrentialSrc = inputs.torrential-src;
+        libtorrentSrc = inputs.libtorrent-src;
+        trySignalSrc = inputs.try-signal-src;
+      };
+    })
   ];
 }

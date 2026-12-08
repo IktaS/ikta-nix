@@ -114,6 +114,12 @@ in {
       if alacrittyEnable
       then [./terminals/alacritty.nix]
       else []
+    )
+    # Only the laptop has torrential installed (hosts/ikta-laptop/host-packages.nix).
+    ++ (
+      if host == "ikta-laptop"
+      then [./torrential.nix]
+      else []
     );
 
   # this allows you to access `pkgsUnstable` anywhere in your config

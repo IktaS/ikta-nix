@@ -17,6 +17,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Luciole is not packaged in nixpkgs. Do not add `inputs.nixpkgs.follows`
+    # here: overriding an input changes the derivation hash and misses the
+    # upstream binary cache (https://noctalia.cachix.org).
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+    };
+
     # Checking nixvim to see if it's better
     nixvim = {
       url = "github:nix-community/nixvim";
@@ -46,8 +53,30 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     mcsr-nixos = {
-      url = "https://git.uku3lig.net/uku/mcsr-nixos/archive/main.tar.gz";
+      # The upstream forgejo (git.uku3lig.net) is down: TCP connects but the TLS
+      # handshake never completes. This is the author's GitHub mirror of the same
+      # repository, pinned to the same commit as the previous flake.lock entry.
+      url = "github:uku3lig/mcsr-nixos";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # torrential (https://github.com/nexxeln/torrential) is not in nixpkgs.
+    # Its own flake only exposes a devShell, so the package in ./pkgs/torrential
+    # builds from these pinned sources. Update with `nix flake update torrential-*`.
+    torrential-src = {
+      url = "github:nexxeln/torrential";
+      flake = false;
+    };
+    # libtorrent is a submodule at vendor/libtorrent in torrential, and this is
+    # the revision it pins. Flake input fetches do not include submodules, so
+    # the package copies it in, along with libtorrent's own try_signal submodule.
+    libtorrent-src = {
+      url = "github:arvidn/libtorrent/v2.1.2";
+      flake = false;
+    };
+    try-signal-src = {
+      url = "github:arvidn/try_signal";
+      flake = false;
     };
   };
 
@@ -89,5 +118,12 @@
     nixosConfigurations = builtins.mapAttrs mkNixosConfig devices;
 
     formatter.x86_64-linux = inputs.alejandra.packages.x86_64-linux.default;
+
+    # `nix build .#torrential` — the same package the overlay puts in pkgs.
+    packages.x86_64-linux.torrential = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/torrential {
+      torrentialSrc = inputs.torrential-src;
+      libtorrentSrc = inputs.libtorrent-src;
+      trySignalSrc = inputs.try-signal-src;
+    };
   };
 }

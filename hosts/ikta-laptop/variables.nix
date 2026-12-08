@@ -4,9 +4,10 @@
   gitEmail = "imamrafiia@gmail.com";
 
   # Set Display Manager
-  # `tui` for Text login
-  # `sddm` for graphical GUI (default)
-  displayManager = "tui";
+  # `tui` for Text login (ly)
+  # `noctalia-greeter` for the Noctalia greetd greeter
+  # `sddm` for graphical GUI
+  displayManager = "noctalia-greeter";
   autoLogin = false;
 
   # Enable/disable bundled applications
@@ -27,6 +28,19 @@
     monitor= , preferred, auto, auto
     monitor=Virtual-1,1920x1080@60,auto,1
   ";
+
+  # Extra Hyprland trackpad gestures (ikta-laptop has a touchpad). The
+  # 3-finger horizontal workspace swipe is always enabled in
+  # modules/home/hyprland/hyprland.nix.
+  # Docs: https://wiki.hypr.land/configuring/core/binds/gestures/
+  touchpadGestures = [
+    # Drag the focused window along with a 4-finger horizontal swipe.
+    {
+      fingers = 4;
+      direction = "horizontal";
+      action = "move";
+    }
+  ];
 
   # Extra commands run once at Hyprland startup
   additionalExecOnceSettings = [
@@ -52,6 +66,8 @@
     "text/html" = ["zen-beta.desktop"];
     "text/xml" = ["zen-beta.desktop"];
     "application/xhtml+xml" = ["zen-beta.desktop"];
+    # GUI file manager and portal FileChooser backend
+    "inode/directory" = ["dev.noctalia.luciole.desktop"];
   };
 
   # Available Options:
@@ -75,9 +91,9 @@
   # Enable Printing Support
   printEnable = true;
 
-  # Enable Thunar GUI File Manager
-  # Yazi is default File Manager
-  thunarEnable = true;
+  # Enable the Luciole GUI File Manager
+  # Yazi is the default terminal File Manager
+  lucioleEnable = true;
 
   # Set Stylix Image
   # This will set your color palette

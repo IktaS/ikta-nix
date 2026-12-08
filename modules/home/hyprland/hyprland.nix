@@ -7,6 +7,7 @@
 }: let
   vars = import ../../../hosts/${host}/variables.nix;
   extraMonitorSettings = vars.extraMonitorSettings or "";
+  extraGestures = vars.touchpadGestures or [];
   keyboardLayout = vars.keyboardLayout or "us";
   keyboardVariant = vars.keyboardVariant or "";
   stylixImage = vars.stylixImage or null;
@@ -120,12 +121,12 @@ in {
           // lib.optionalAttrs (hyprKbVariant != "") {kb_variant = hyprKbVariant;};
 
         gestures = {
-          workspace_swipe_distance = 500;
-          workspace_swipe_invert = true;
+          workspace_swipe_distance = 400;
+          workspace_swipe_invert = false;
           workspace_swipe_min_speed_to_force = 30;
-          workspace_swipe_cancel_ratio = 0.5;
-          workspace_swipe_create_new = true;
-          workspace_swipe_forever = true;
+          workspace_swipe_cancel_ratio = 0.4;
+          workspace_swipe_create_new = false;
+          workspace_swipe_forever = false;
         };
 
         scrolling = {
@@ -234,13 +235,21 @@ in {
         };
       };
 
-      gesture = [
-        {
-          fingers = 3;
-          direction = "horizontal";
-          action = "workspace";
-        }
-      ];
+      # 3-finger horizontal workspace swipe is always enabled; hosts can add
+      # their own via `touchpadGestures` in variables.nix.
+      # https://wiki.hypr.land/configuring/core/binds/gestures/
+      gesture =
+        [
+          {
+            fingers = 3;
+            direction = "horizontal";
+            action = "workspace";
+            # Drag gain: above 1 makes the workspace follow the finger faster,
+            # so less swipe distance is needed to switch.
+            scale = 2.0;
+          }
+        ]
+        ++ extraGestures;
 
       monitor = monitors;
       workspace_rule = workspaces;

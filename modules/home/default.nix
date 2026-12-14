@@ -11,6 +11,7 @@
     alacrittyEnable
     barChoice
     ghosttyEnable
+    jackettEnable
     tmuxEnable
     waybarChoice
     weztermEnable
@@ -18,6 +19,7 @@
     helixEnable
     doomEmacsEnable
     antigravityEnable
+    torrentialEnable
     ;
   # Select bar module based on barChoice
   barModule =
@@ -115,10 +117,18 @@ in {
       then [./terminals/alacritty.nix]
       else []
     )
-    # Only the laptop has torrential installed (hosts/ikta-laptop/host-packages.nix).
+    # torrentialEnable in hosts/<host>/variables.nix; the package is in
+    # hosts/<host>/host-packages.nix and the nginx vhost in modules/core/torrential.nix.
     ++ (
-      if host == "ikta-laptop"
+      if torrentialEnable
       then [./torrential.nix]
+      else []
+    )
+    # jackettEnable in hosts/<host>/variables.nix; the service and nginx vhost
+    # live in modules/core/jackett.nix.
+    ++ (
+      if jackettEnable
+      then [./jackett.nix]
       else []
     );
 

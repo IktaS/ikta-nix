@@ -22,7 +22,7 @@ in {
     Install.WantedBy = ["default.target"];
   };
 
-  # torrential.local is an nginx vhost on loopback; see hosts/ikta-laptop/default.nix.
+  # torrential.local is an nginx vhost on loopback; see modules/core/torrential.nix.
   xdg.desktopEntries.torrential = {
     name = "Torrential";
     genericName = "BitTorrent client";

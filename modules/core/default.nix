@@ -14,6 +14,7 @@ in {
     ./flatpak.nix
     ./fonts.nix
     ./hardware.nix
+    ./jackett.nix
     ./network.nix
     ./nfs.nix
     ./nh.nix
@@ -37,6 +38,7 @@ in {
     ./syncthing.nix
     ./system.nix
     ./tailscale.nix
+    ./torrential.nix
     ./luciole.nix
     ./user.nix
     ./virtualisation.nix

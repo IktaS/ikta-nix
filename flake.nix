@@ -60,11 +60,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # torrential (https://github.com/nexxeln/torrential) is not in nixpkgs.
+    # torrential (https://github.com/IktaS/torrential) is not in nixpkgs.
     # Its own flake only exposes a devShell, so the package in ./pkgs/torrential
     # builds from these pinned sources. Update with `nix flake update torrential-*`.
     torrential-src = {
-      url = "github:nexxeln/torrential";
+      url = "github:IktaS/torrential";
       flake = false;
     };
     # libtorrent is a submodule at vendor/libtorrent in torrential, and this is

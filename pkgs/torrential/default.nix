@@ -54,7 +54,7 @@
     '';
 
     outputHashMode = "recursive";
-    outputHash = "sha256-o2rT5sxSVlDIcWIVbagdcZvVbuIAE8t/W7sI3KE4D44=";
+    outputHash = "sha256-h62PlA7pZjJY5HHCZcWr3dLGq1ZM3hrdhhiIT8t0pOo=";
   };
 in
   rustPlatform.buildRustPackage {
@@ -120,7 +120,7 @@ in
 
     meta = {
       description = "Search for torrents and films, and watch them while they download";
-      homepage = "https://github.com/nexxeln/torrential";
+      homepage = "https://github.com/IktaS/torrential";
       license = lib.licenses.mit;
       mainProgram = "torrential";
       platforms = lib.platforms.linux ++ lib.platforms.darwin;

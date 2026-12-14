@@ -117,6 +117,12 @@
   # Tailscale VPN mesh
   enableTailscale = true;
 
+  # The torrential BitTorrent web app (http://torrential.local)
+  torrentialEnable = true;
+
+  # Jackett's Torznab indexer proxy for torrential (http://jackett.local)
+  jackettEnable = true;
+
   # Sunshine game streaming server
   enableSunshine = false;
 }

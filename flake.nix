@@ -125,5 +125,14 @@
       libtorrentSrc = inputs.libtorrent-src;
       trySignalSrc = inputs.try-signal-src;
     };
+
+    # `nix build .#solidcraft` — the same package the overlay puts in pkgs.
+    packages.x86_64-linux.solidcraft = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/solidcraft {};
+
+    # `nix build .#effectcraft` — the same package the overlay puts in pkgs.
+    packages.x86_64-linux.effectcraft = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/effectcraft {};
+
+    # `nix build .#bimcraft` — the same package the overlay puts in pkgs.
+    packages.x86_64-linux.bimcraft = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/bimcraft {};
   };
 }

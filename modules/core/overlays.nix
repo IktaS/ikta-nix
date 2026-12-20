@@ -78,5 +78,17 @@
         trySignalSrc = inputs.try-signal-src;
       };
     })
+    # SolidCraft is not in nixpkgs; package the upstream Linux release.
+    (_final: prev: {
+      solidcraft = prev.callPackage ../../pkgs/solidcraft {};
+    })
+    # EffectCraft is not in nixpkgs; package the upstream Linux release.
+    (_final: prev: {
+      effectcraft = prev.callPackage ../../pkgs/effectcraft {};
+    })
+    # BIMCraft is not in nixpkgs; package the upstream Linux release.
+    (_final: prev: {
+      bimcraft = prev.callPackage ../../pkgs/bimcraft {};
+    })
   ];
 }

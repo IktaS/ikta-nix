@@ -8,7 +8,12 @@
     nodejs
     obs-studio
     zoom-us
-    freecad
+    solidcraft
+    bimcraft
+    effectcraft
+    kicad
+    photocraft
+    deckcraft
     ardour
     bruno
     gamemode
@@ -23,7 +28,6 @@
     esptool
     t3code
     kdePackages.kdenlive
-    fritzing
     (pkgsUnstable.makemkv.overrideAttrs (old: {
       # Session env (qt5ct/kvantum/HM qt module) injects Qt 5.15.18 plugin
       # paths from the stable channel; makemkv is built against unstable's

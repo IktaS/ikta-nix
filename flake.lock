@@ -843,11 +843,11 @@
     "torrential-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797267731,
-        "narHash": "sha256-g/y46JmxVBWl+lFsSpdbRG6RhmR3rCgn0D6UMYt5Pzk=",
+        "lastModified": 1797664907,
+        "narHash": "sha256-E9kfc55/k9CI0bXDJ3JVO9220Sl2jg1xTYBAV7wTY44=",
         "owner": "IktaS",
         "repo": "torrential",
-        "rev": "78956b5b5bbdf71bd47676f6ea5edfbbf1c87655",
+        "rev": "c150802b1ea13cad7339a1463e34affc6f789eea",
         "type": "github"
       },
       "original": {

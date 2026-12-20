@@ -8,6 +8,9 @@ in {
   # Styling Options
   stylix = {
     enable = true;
+    # Stylix master tracks nixpkgs-unstable, so its release check is a false
+    # positive against the rolling Nixpkgs version (27.05).
+    enableReleaseChecks = false;
     image = stylixImage;
     targets.kmscon.enable = false;
     # base16Scheme = {

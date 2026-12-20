@@ -7,6 +7,11 @@
   consoleKeyMap = vars.consoleKeyMap or "us";
 in {
   nix = {
+    # Nix 2.35+ enables parallel marking in Boehm GC, which randomly corrupts
+    # evaluation on this machine (SIGSEGV or silently wrong derivation output).
+    # Limiting the GC to a single marker thread avoids the race.
+    envVars.GC_MARKERS = "1";
+
     settings = {
       download-buffer-size = 200000000;
       auto-optimise-store = true;

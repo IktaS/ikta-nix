@@ -1,5 +1,10 @@
 _: {
   security = {
+    # Preserve the Boehm GC workaround when running Nix through sudo
+    # (e.g. `sudo nixos-rebuild switch`).
+    sudo.extraConfig = ''
+      Defaults env_keep += "GC_MARKERS"
+    '';
     rtkit.enable = true;
     polkit = {
       enable = true;

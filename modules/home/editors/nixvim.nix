@@ -14,6 +14,11 @@
     viAlias = true;
     vimAlias = true;
 
+    # Nixvim main tracks nixpkgs-unstable, so its release label (26.11) does
+    # not match the rolling Nixpkgs version (27.05). The check is a false
+    # positive on unstable.
+    version.enableNixpkgsReleaseCheck = false;
+
     globals = {
       mapleader = " ";
       maplocalleader = " ";
